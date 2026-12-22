@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!insightops/
+!insightops/*.py
+!insightops/index.html
+!data/
+!data/day.csv
+!data/glossary.txt
+!data/README.md
+**/__pycache__

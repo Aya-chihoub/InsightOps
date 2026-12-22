@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InsightOps · Demand explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#152742;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header,nav,form,.row{display:flex;align-items:center;gap:12px}header{background:#102541;color:white;padding:16px max(5%,(100% - 1180px)/2)}header b{font-size:21px;letter-spacing:-.7px}header span{margin-left:auto;color:#8fe3cd}
+.logo{background:#61dfbe;color:#102541;border-radius:10px;padding:4px 11px;font-size:20px}
+main{width:90%;max-width:1180px;margin:32px auto}h1,h2,p{margin:0 0 10px}h1{font-size:34px;letter-spacing:-1.3px}h2{font-size:22px;letter-spacing:-.6px}
+small,.muted{color:#536680}small{font-size:13px}.tag{color:#087965;font-weight:700;font-size:12px;letter-spacing:1.6px;text-transform:uppercase}
+form,article,details{background:white;border:1px solid #dce3ed;border-radius:16px;box-shadow:0 3px 6px #203b5a05}form{padding:9px;margin:19px 0 12px}input{font:inherit;font-size:17px;border:none;min-width:0;flex:1;padding:10px}
+button{font:inherit;background:white;border:1px solid #d6deea;color:#26476a;border-radius:22px;padding:6px 15px;cursor:pointer}button:hover{background:#e5f4f3}form button{background:#11695f;color:white;border:none;border-radius:10px;padding:12px 24px;font-weight:bold}form button:hover{background:#074e45}nav{flex-wrap:wrap;font-size:13px;gap:8px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:2.1fr 1fr;gap:18px}article{padding:23px;min-width:0}.row{justify-content:space-between;flex-wrap:wrap}canvas{width:100%;height:265px;display:block}#chart{position:relative}#tip{position:absolute;background:#122942;color:white;border-radius:8px;padding:7px;pointer-events:none}
+aside{background:#eaf8f5;border-radius:12px;padding:15px;margin-top:18px;color:#114f48}hr{border:none;border-top:1px solid #e3eaf1;margin:18px 0}details{margin-top:14px;padding:15px 20px}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6fa;padding:14px}table{width:100%;text-align:left;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #eee}#table{max-height:300px;overflow:auto}#big{font-size:42px;padding:65px 0;color:#11695f}#status{margin-bottom:10px}footer{margin-top:24px}a{color:#11695f}
+@media(max-width:850px){.grid{grid-template-columns:1fr}header small{display:none}h1{font-size:27px}form button{padding:12px}article{padding:16px}nav button{padding:5px 9px}}
+</style>
+<header><strong class="logo">↗</strong><b>InsightOps</b><small style="color:#c3d0e3"> / Autonomous AI Data Analyst</small><span id="mode"></span></header>
+<main><div class="tag">Capital Bikeshare &nbsp; / &nbsp; 2011–2012</div>
+<h1>Explore rental demand</h1>
+<p class="muted">731 daily observations · Ask about trips, rider mix, calendar patterns or unusual days.</p>
+<form><input aria-label="Business question" required maxlength="300" value="How did monthly rentals trend?"><button>Analyze ↗</button></form>
+<nav><small>Try a question</small><button>Monthly trend</button><button>Weather breakdown</button><button>Member share</button><button>Unusual days</button><button>Peak quarter</button></nav>
+<div id="status" role="status"></div>
+<section hidden>
+<div class="grid"><article><div class="row"><div class="tag" id="metric"></div><small id="time"></small></div>
+<h2 id="title"></h2><div id="chart"><canvas aria-label="Rental results plotted in table order"></canvas><div hidden id="tip"></div><b id="big" hidden></b></div>
+<div class="row"><small id="summary"></small><button id="download">Export CSV ↓</button></div></article>
+<article><div class="tag">Analyst brief</div><h2 id="headline"></h2><p id="detail"></p><aside><b>Recommended action</b><div id="action"></div></aside><hr><small id="coverage"></small></article></div>
+<details><summary>Execution plan &amp; SQL</summary><p id="trace"></p><pre id="sql"></pre><small id="cost"></small></details>
+<details><summary>Business definitions &amp; retrieval</summary><div id="refs"></div></details>
+<details><summary>Evidence table</summary><div id="table"></div></details></section>
+<footer><small>Source · H. Fanaee-T, <a href="https://doi.org/10.24432/C5W894">UCI Bike Sharing</a> · CC BY 4.0 &nbsp; / &nbsp; <a href="/docs">API docs</a></small></footer></main>
+<script>
+const $=s=>document.querySelector(s), put=(id,v)=>$('#'+id).textContent=v, fmt=v=>v.toLocaleString('en-US',{maximumFractionDigits:2})
+const examples=[$('input').value,'Average daily rentals by weather in 2012','Registered share by quarter','Find unusual daily rentals in 2012','Which quarter had the most casual trips?']
+let data,seq=0
+document.querySelectorAll('nav button').forEach((el,i)=>el.onclick=()=>{$('input').value=examples[i];ask()})
+$('form').onsubmit=e=>{e.preventDefault();ask()}
+async function ask(){
+ const id=++seq
+ $('section').hidden=true;put('status','Analyzing rental data…')
+ try{
+ const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('input').value})})
+ const d=await res.json();if(id!==seq)return
+ if(!res.ok||d.error)throw Error(d.error||'Check your question and try again.')
+ data=d;const p=d.plan,stats=d.stats
+ put('status','');$('section').hidden=false
+ put('metric',(p.segment==='rides'?'All riders':p.segment)+' · '+({total:'total rides',average:'rides per day',share:'share (%)'}[p.measure]))
+ put('time','✓ Verified · '+d.latency_ms+' ms')
+ put('title',[p.rank,p.group==='all'?'All days':'By '+p.group,p.subset,p.month&&'Month '+p.month,p.year].filter(Boolean).join(' · '))
+ for(let k of ['headline','detail'])put(k,d.report[k])
+ put('action',d.report.recommendation)
+ put('coverage',p.anomalies?'Orange dots mark outliers using a local median and MAD. Flags are exploratory.':'SQL results matched an independent Pandas calculation. Associations do not establish cause.')
+ put('summary',d.rows.length+' results  ·  Median '+fmt(stats.median)+'  ·  Std dev '+fmt(stats.std))
+ put('trace',d.trace.join(' → '));put('sql',JSON.stringify(p,null,2)+'\n\n'+d.sql+'\nParameters '+JSON.stringify(d.params))
+ put('cost',d.usage.missing?'Token usage unavailable':(d.usage.prompt_tokens+d.usage.completion_tokens)+' tokens · '+(d.usage.cost_usd===null?'Cost unavailable':'$'+d.usage.cost_usd.toFixed(6)))
+ $('#refs').replaceChildren(...d.references.map(r=>{let e=document.createElement('p');e.textContent=r;return e}))
+ let t=document.createElement('table')
+ for(let row of [['Group','Value','Days','Flag'],...d.rows.map(r=>[r.label,fmt(r.value),r.days,stats.flags.includes(r.label)?'Unusual':''])]){
+ let tr=t.insertRow();row.forEach(x=>tr.insertCell().textContent=x)}
+ $('#table').replaceChildren(t);draw()
+ }catch(e){if(id===seq){$('section').hidden=true;put('status',e.message)}}
+}
+function draw(){
+ if(!data||$('section').hidden)return
+ let c=$('canvas'),r=data.rows,n=r.length,tip=$('#tip');tip.hidden=true
+ c.style.display=n===1?'none':'block';$('#big').hidden=n!==1
+ if(n===1){put('big',data.report.headline.split(' · ').pop());return}
+ let w=c.clientWidth,h=265,a=c.getContext('2d'),bar=data.chart==='bar',max=Math.max(...r.map(x=>x.value))*1.07
+ c.width=w*2;c.height=h*2;a.scale(2,2);a.font='12px Segoe UI';a.fillStyle='#526982'
+ let step=(w-92)/(bar?n:n-1),x=i=>62+step*(i+(bar?.5:0)),y=v=>224-200*v/max
+ for(let j=0;j<=4;j++){let v=max*j/4;a.fillText(fmt(Math.round(v)),1,y(v)+4);a.fillStyle='#e7edf4';a.fillRect(60,y(v),w-86,1);a.fillStyle='#526982'}
+ a.textAlign='center'
+ r.forEach((v,i)=>{if(i%Math.ceil(n*85/(w-92))===0)a.fillText(v.label.slice(0,12),x(i),246,77)})
+ a.fillStyle='#138879';a.strokeStyle='#138879';a.lineWidth=n>60?1.5:3
+ if(bar)r.forEach((v,i)=>a.fillRect(x(i)-step*.29,y(v.value),step*.58,224-y(v.value)))
+ else{
+ a.beginPath();r.forEach((v,i)=>a.lineTo(x(i),y(v.value)));a.stroke()
+ a.lineTo(x(n-1),224);a.lineTo(x(0),224);let g=a.createLinearGradient(0,0,0,224);g.addColorStop(0,'#2cb39955');g.addColorStop(1,'#2cb39905');a.fillStyle=g;a.fill()
+ r.forEach((v,i)=>{let flag=data.stats.flags.includes(v.label);if(n<60||flag){a.beginPath();a.arc(x(i),y(v.value),4,0,7);a.fillStyle=flag?'#e96b25':'#138879';a.fill()}})
+ }
+ c.onmousemove=e=>{let i=Math.max(0,Math.min(n-1,Math.round((e.offsetX-x(0))/step)));tip.hidden=false;tip.style.left=Math.max(0,Math.min(w-165,x(i)))+'px';tip.style.top=Math.max(0,y(r[i].value)-42)+'px';tip.textContent=r[i].label+' · '+fmt(r[i].value)}
+ c.onmouseleave=()=>tip.hidden=true
+}
+window.onresize=draw
+$('#download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['label,value,days,flag',...data.rows.map(r=>[r.label,r.value,r.days,data.stats.flags.includes(r.label)].join(','))].join('\n')],{type:'text/csv'}));a.download='insightops.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+fetch('/health').then(r=>r.json()).then(d=>{put('mode','● '+d.mode);if(d.mode==='offline')ask()})
+</script></html>

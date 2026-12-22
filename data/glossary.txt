@@ -1,0 +1,9 @@
+rides | Total demand, trips, rentals and rides count checkouts, not unique customers. Rides equal casual plus registered.
+registered | Member or subscriber trips use registered. Counts describe rentals, not distinct people.
+casual | Casual or non-member rentals are trips by unregistered users.
+share | Rider mix or share is 100 times segment trips divided by all trips in the same group. Use a ratio of sums.
+average | Daily average or mean demand divides trips by recorded calendar days in each filtered group.
+weather | Weather categories follow the daily code. Clear includes partly cloudy, mist includes cloudy, light includes light rain or snow.
+weekday | Weekdays run Monday to Friday, weekends Saturday and Sunday. Working days also exclude holidays.
+month | Monthly trend groups use calendar year and month. Quarter totals keep years separate. Compare exposure before interpreting volume.
+anomaly | Anomalies or unusual days are screened against a centered rolling median of nearby days. Investigate flags before attributing causes.

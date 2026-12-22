@@ -1,0 +1,32 @@
+easy|How many rides were recorded?|*
+easy|Total rentals in 2011|year:2011
+easy|How many trips in 2012?|year:2012
+easy|Count casual rentals|segment:casual
+easy|Total registered rides|segment:registered
+easy|Mean daily demand|measure:average
+easy|Average casual trips per day|segment:casual measure:average
+easy|Member share of rides|measure:share segment:registered
+easy|How many rentals on weekends?|subset:weekend
+easy|Total holiday demand|subset:holiday
+medium|Compare rentals by year|group:year
+medium|How did monthly rentals trend?|group:month
+medium|Quarterly member trips|group:quarter segment:registered
+medium|Average daily rentals by weather in 2012|measure:average group:weather year:2012
+medium|Show trips by weekday|group:weekday
+medium|Break down demand by working day status|group:workday
+medium|How many rides in February 2012?|month:2 year:2012
+medium|Casual share in July 2011|month:7 year:2011 measure:share segment:casual
+medium|Average daily subscriber trips on working days|measure:average segment:registered subset:working
+medium|How many bike rentals on weekdays in 2011?|year:2011 subset:weekday
+hard|Which month had the most rides?|group:month rank:highest
+hard|Which quarter had the most casual trips?|group:quarter segment:casual rank:highest
+hard|Quietest day for registered rides in 2012|group:day segment:registered year:2012 rank:lowest
+hard|Which weather had the highest average daily demand?|measure:average group:weather rank:highest
+hard|Weekend casual share by quarter|subset:weekend segment:casual measure:share group:quarter
+hard|Which month had the lowest member share in 2011?|year:2011 group:month rank:lowest measure:share segment:registered
+hard|Average daily casual rentals by month on weekends in 2012|measure:average segment:casual group:month subset:weekend year:2012
+hard|Find unusual daily rentals in 2012|group:day year:2012 anomalies:True
+hard|Detect anomalies in daily registered trips in 2011|group:day year:2011 anomalies:True segment:registered
+hard|Which weekday had the highest average casual rentals in 2012?|group:weekday year:2012 rank:highest segment:casual measure:average
+hard|Average daily weekend rides in December 2012|measure:average subset:weekend month:12 year:2012
+hard|Which quarter had the lowest average daily member demand on working days?|measure:average group:quarter segment:registered subset:working rank:lowest

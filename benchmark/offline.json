@@ -1,0 +1,757 @@
+{
+  "python": "3.12.14",
+  "os": "Windows",
+  "model": "offline",
+  "agent": {
+    "n": 32,
+    "correct": 32,
+    "accuracy": 1.0,
+    "completion": 1.0,
+    "sql_success": 1.0,
+    "hallucination_proxy": 0.0,
+    "mean_ms": 8.672,
+    "median_ms": 6.3149999999999995,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cost_usd": 0,
+    "results": [
+      {
+        "question": "How many rides were recorded?",
+        "level": "easy",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "rides",
+          "measure": "total",
+          "group": "all"
+        },
+        "error": "",
+        "latency_ms": 12.17,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Total rentals in 2011",
+        "level": "easy",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "rides",
+          "measure": "total",
+          "group": "all",
+          "year": "2011"
+        },
+        "error": "",
+        "latency_ms": 7.27,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "How many trips in 2012?",
+        "level": "easy",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "rides",
+          "measure": "total",
+          "group": "all",
+          "year": "2012"
+        },
+        "error": "",
+        "latency_ms": 5.46,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Count casual rentals",
+        "level": "easy",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "casual",
+          "measure": "total",
+          "group": "all"
+        },
+        "error": "",
+        "latency_ms": 5.88,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Total registered rides",
+        "level": "easy",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "registered",
+          "measure": "total",
+          "group": "all"
+        },
+        "error": "",
+        "latency_ms": 5.18,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Mean daily demand",
+        "level": "easy",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "rides",
+          "measure": "average",
+          "group": "all"
+        },
+        "error": "",
+        "latency_ms": 6.34,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Average casual trips per day",
+        "level": "easy",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "casual",
+          "measure": "average",
+          "group": "all"
+        },
+        "error": "",
+        "latency_ms": 5.59,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Member share of rides",
+        "level": "easy",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "registered",
+          "measure": "share",
+          "group": "all"
+        },
+        "error": "",
+        "latency_ms": 6.29,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "How many rentals on weekends?",
+        "level": "easy",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "rides",
+          "measure": "total",
+          "group": "all",
+          "subset": "weekend"
+        },
+        "error": "",
+        "latency_ms": 5.6,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Total holiday demand",
+        "level": "easy",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "rides",
+          "measure": "total",
+          "group": "all",
+          "subset": "holiday"
+        },
+        "error": "",
+        "latency_ms": 6.76,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Compare rentals by year",
+        "level": "medium",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "rides",
+          "measure": "total",
+          "group": "year"
+        },
+        "error": "",
+        "latency_ms": 5.55,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "How did monthly rentals trend?",
+        "level": "medium",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "rides",
+          "measure": "total",
+          "group": "month"
+        },
+        "error": "",
+        "latency_ms": 6.15,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Quarterly member trips",
+        "level": "medium",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "registered",
+          "measure": "total",
+          "group": "quarter"
+        },
+        "error": "",
+        "latency_ms": 5.59,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Average daily rentals by weather in 2012",
+        "level": "medium",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "rides",
+          "measure": "average",
+          "group": "weather",
+          "year": "2012"
+        },
+        "error": "",
+        "latency_ms": 6.64,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Show trips by weekday",
+        "level": "medium",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "rides",
+          "measure": "total",
+          "group": "weekday"
+        },
+        "error": "",
+        "latency_ms": 5.41,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Break down demand by working day status",
+        "level": "medium",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "rides",
+          "measure": "total",
+          "group": "workday"
+        },
+        "error": "",
+        "latency_ms": 7.0,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "How many rides in February 2012?",
+        "level": "medium",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "rides",
+          "measure": "total",
+          "group": "all",
+          "year": "2012",
+          "month": "2"
+        },
+        "error": "",
+        "latency_ms": 7.09,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Casual share in July 2011",
+        "level": "medium",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "casual",
+          "measure": "share",
+          "group": "all",
+          "year": "2011",
+          "month": "7"
+        },
+        "error": "",
+        "latency_ms": 6.59,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Average daily subscriber trips on working days",
+        "level": "medium",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "registered",
+          "measure": "average",
+          "group": "all",
+          "subset": "working"
+        },
+        "error": "",
+        "latency_ms": 5.99,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "How many bike rentals on weekdays in 2011?",
+        "level": "medium",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "rides",
+          "measure": "total",
+          "group": "all",
+          "year": "2011",
+          "subset": "weekday"
+        },
+        "error": "",
+        "latency_ms": 7.55,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Which month had the most rides?",
+        "level": "hard",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "rides",
+          "measure": "total",
+          "group": "month",
+          "rank": "highest"
+        },
+        "error": "",
+        "latency_ms": 6.1,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Which quarter had the most casual trips?",
+        "level": "hard",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "casual",
+          "measure": "total",
+          "group": "quarter",
+          "rank": "highest"
+        },
+        "error": "",
+        "latency_ms": 6.49,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Quietest day for registered rides in 2012",
+        "level": "hard",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "registered",
+          "measure": "total",
+          "group": "day",
+          "year": "2012",
+          "rank": "lowest"
+        },
+        "error": "",
+        "latency_ms": 6.4,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Which weather had the highest average daily demand?",
+        "level": "hard",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "rides",
+          "measure": "average",
+          "group": "weather",
+          "rank": "highest"
+        },
+        "error": "",
+        "latency_ms": 5.75,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Weekend casual share by quarter",
+        "level": "hard",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "casual",
+          "measure": "share",
+          "group": "quarter",
+          "subset": "weekend"
+        },
+        "error": "",
+        "latency_ms": 6.14,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Which month had the lowest member share in 2011?",
+        "level": "hard",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "registered",
+          "measure": "share",
+          "group": "month",
+          "year": "2011",
+          "rank": "lowest"
+        },
+        "error": "",
+        "latency_ms": 6.71,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Average daily casual rentals by month on weekends in 2012",
+        "level": "hard",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "casual",
+          "measure": "average",
+          "group": "month",
+          "year": "2012",
+          "subset": "weekend"
+        },
+        "error": "",
+        "latency_ms": 6.23,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Find unusual daily rentals in 2012",
+        "level": "hard",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "rides",
+          "measure": "total",
+          "group": "day",
+          "year": "2012",
+          "anomalies": "True"
+        },
+        "error": "",
+        "latency_ms": 41.88,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Detect anomalies in daily registered trips in 2011",
+        "level": "hard",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "registered",
+          "measure": "total",
+          "group": "day",
+          "year": "2011",
+          "anomalies": "True"
+        },
+        "error": "",
+        "latency_ms": 41.77,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Which weekday had the highest average casual rentals in 2012?",
+        "level": "hard",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "casual",
+          "measure": "average",
+          "group": "weekday",
+          "year": "2012",
+          "rank": "highest"
+        },
+        "error": "",
+        "latency_ms": 7.2,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Average daily weekend rides in December 2012",
+        "level": "hard",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "rides",
+          "measure": "average",
+          "group": "all",
+          "year": "2012",
+          "month": "12",
+          "subset": "weekend"
+        },
+        "error": "",
+        "latency_ms": 6.79,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      },
+      {
+        "question": "Which quarter had the lowest average daily member demand on working days?",
+        "level": "hard",
+        "correct": true,
+        "completed": true,
+        "unsupported": false,
+        "plan": {
+          "segment": "registered",
+          "measure": "average",
+          "group": "quarter",
+          "subset": "working",
+          "rank": "lowest"
+        },
+        "error": "",
+        "latency_ms": 5.94,
+        "executions": 1,
+        "succeeded": 1,
+        "attempts": 1,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "cost_usd": 0
+        }
+      }
+    ]
+  }
+}

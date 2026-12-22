@@ -229,6 +229,12 @@ class Compatible:
             tool_choice="auto",
             max_tokens=512,
         )
+        if (
+            url == "https://api.groq.com/openai/v1"
+            and body["model"] == "openai/gpt-oss-20b"
+        ):
+            body["reasoning_effort"] = "low"
+            body["max_tokens"] = 768
         r = httpx.post(
             url + "/chat/completions",
             headers={"Authorization": "Bearer " + os.environ["LLM_API_KEY"]},

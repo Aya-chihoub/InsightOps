@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: insightops-agent
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeployTrigger: off
+    healthCheckPath: /live
+    envVars:
+      - key: PORT
+        value: "8765"
+      - key: PUBLIC_AGENT
+        value: "1"
+      - key: PROVIDER
+        value: compatible
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_MODEL
+        value: openai/gpt-oss-20b
+      - key: LLM_API_KEY
+        sync: false
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: LANGSMITH_TRACING
+        value: "false"

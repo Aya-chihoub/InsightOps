@@ -16,6 +16,7 @@ aside{background:#eaf8f5;border-radius:12px;padding:15px;margin-top:18px;color:#
 <header><strong class="logo">↗</strong><b>InsightOps</b><small style="color:#c3d0e3"> / Autonomous AI Data Analyst</small><span id="mode"></span></header>
 <main><div class="tag">Capital Bikeshare &nbsp; / &nbsp; 2011–2012</div>
 <h1>Explore rental demand</h1>
+<p id="notice" hidden><span id="privacy"></span> <a href="https://aya-chihoub.github.io/InsightOps/">Use the browser demo</a></p>
 <p class="muted">731 daily observations · Ask about trips, rider mix, calendar patterns or unusual days.</p>
 <form><input aria-label="Business question" required maxlength="300" value="How did monthly rentals trend?"><button>Analyze ↗</button></form>
 <nav><small>Try a question</small><button>Monthly trend</button><button>Weather breakdown</button><button>Member share</button><button>Unusual days</button><button>Peak quarter</button></nav>
@@ -53,7 +54,7 @@ async function ask(){
  put('action',d.report.recommendation)
  put('coverage',p.anomalies?'Orange dots mark outliers using a local median and MAD. Flags are exploratory.':d.verification||'SQL results matched an independent Pandas calculation. Associations do not establish cause.')
  put('summary',d.rows.length+' results  ·  Median '+fmt(stats.median)+'  ·  Std dev '+fmt(stats.std))
- put('trace',d.trace.join(' → '));put('sql',JSON.stringify(p,null,2)+'\n\n'+d.sql+'\nParameters '+JSON.stringify(d.params))
+ put('trace',(d.model?d.model+' · '+d.attempts+' planning attempt(s) · ':'')+d.trace.join(' → '));put('sql',JSON.stringify(p,null,2)+'\n\n'+d.sql+'\nParameters '+JSON.stringify(d.params))
  put('cost',d.usage.missing?'Token usage unavailable':(d.usage.prompt_tokens+d.usage.completion_tokens)+' tokens · '+(d.usage.cost_usd===null?'Cost unavailable':'$'+d.usage.cost_usd.toFixed(6)))
  $('#refs').replaceChildren(...d.references.map(r=>{let e=document.createElement('p');e.textContent=r;return e}))
  let t=document.createElement('table')
@@ -87,9 +88,28 @@ window.onresize=draw
 $('#download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['label,value,days,flag',...data.rows.map(r=>[r.label,r.value,r.days,data.stats.flags.includes(r.label)].join(','))].join('\n')],{type:'text/csv'}));a.download='insightops.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 async function requestAnalysis(question){
  const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})})
+ if(res.status===429)throw Error('The free AI quota is currently full. Try the browser demo or come back later.')
+ if(res.status===503)throw Error('The agent is temporarily unavailable. Try the browser demo.')
  if(!res.ok)throw Error('Check your question and try again.')
  return res.json()
 }
 if(window.browserDemo){put('mode','● Browser demo');ask()}
-else fetch('/health').then(r=>r.json()).then(d=>{put('mode','● '+d.mode);if(d.mode==='offline')ask()})
+else {
+ const controls=document.querySelectorAll('form button,nav button,input')
+ const disable=state=>controls.forEach(el=>el.disabled=state)
+ disable(true)
+ fetch('/health').then(r=>r.json()).then(d=>{
+   put('mode','● '+d.mode)
+   if(d.mode==='unavailable')throw Error('The agent is not ready yet.')
+   if(d.model||d.mode==='compatible'){
+     $('#notice').hidden=false
+     put('privacy',d.model?'Groq processes your question using '+d.model+'. Use public rental data only. Shared free limits apply.':'An external AI provider processes your question. Avoid sensitive information.')
+   }
+   disable(false)
+   if(d.mode==='offline')ask()
+ }).catch(()=>{
+   $('#notice').hidden=false
+   put('privacy','The AI service is currently unavailable.')
+ })
+}
 </script></html>

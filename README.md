@@ -1,5 +1,9 @@
 # InsightOps — Autonomous AI Data Analyst
 
+[![Live Demo](docs/live-demo.svg)](https://aya-chihoub.github.io/InsightOps/)
+
+**Try it in your browser.** No account, API key or installation needed. Select **Unusual days** or ask “Which quarter had the most casual trips?” to see the chart, SQL and supporting data.
+
 [![Windows and Linux CI](https://github.com/Aya-chihoub/InsightOps/actions/workflows/ci.yml/badge.svg)](https://github.com/Aya-chihoub/InsightOps/actions/workflows/ci.yml)
 [Quick start](#windows-quick-start) · [Architecture](#how-it-works) · [Evaluation](#reproducible-evaluation) · [Dataset](data/README.md)
 
@@ -16,6 +20,21 @@ The analyst uses **LangGraph** to coordinate retrieval, planning, execution and 
 ![Monthly demand, chart and analyst brief in the running dashboard](docs/dashboard.png)
 
 **September 2012 led on both measures**, with 218,573 rides and a daily average of 7,285.77. Reproduce the comparison with “How did monthly rentals trend?” and “Which month had the highest average daily demand?” Open **Execution plan & SQL** to audit the interpretation or export the evidence as CSV.
+
+## Browser demo
+
+The [live demo](https://aya-chihoub.github.io/InsightOps/) runs a rule-based planner and SQLite via WebAssembly entirely in your browser. Questions stay on your device. Each query runs against the public dataset and a separate JavaScript calculation checks the result. The demo uses the Python project's dashboard, data projection and TF-IDF index. The full LangGraph workflow, Pandas verification, retries and optional LLM integration are available in the Python version below.
+
+To reproduce the public build, install the Python requirements and Node.js 24, then run these commands from the repository root.
+
+```sh
+npm ci --prefix demo --ignore-scripts
+python -m demo.build
+node demo/test.mjs
+python -m http.server 8080 --bind 127.0.0.1 --directory demo/dist
+```
+
+Open [the local browser demo](http://127.0.0.1:8080/). The [Pages workflow](.github/workflows/pages.yml) compares all 32 cases against the CSV reference before publishing the static files. The browser build includes [sql.js](https://github.com/sql-js/sql.js) and its license.
 
 ## Windows quick start
 

@@ -29,6 +29,7 @@ aside{background:#eaf8f5;border-radius:12px;padding:15px;margin-top:18px;color:#
 <details><summary>Business definitions &amp; retrieval</summary><div id="refs"></div></details>
 <details><summary>Evidence table</summary><div id="table"></div></details></section>
 <footer><small>Source · H. Fanaee-T, <a href="https://doi.org/10.24432/C5W894">UCI Bike Sharing</a> · CC BY 4.0 &nbsp; / &nbsp; <a href="/docs">API docs</a></small></footer></main>
+<!-- browser-runtime -->
 <script>
 const $=s=>document.querySelector(s), put=(id,v)=>$('#'+id).textContent=v, fmt=v=>v.toLocaleString('en-US',{maximumFractionDigits:2})
 const examples=[$('input').value,'Average daily rentals by weather in 2012','Registered share by quarter','Find unusual daily rentals in 2012','Which quarter had the most casual trips?']
@@ -39,9 +40,10 @@ async function ask(){
  const id=++seq
  $('section').hidden=true;put('status','Analyzing rental data…')
  try{
- const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('input').value})})
- const d=await res.json();if(id!==seq)return
- if(!res.ok||d.error)throw Error(d.error||'Check your question and try again.')
+ const question=$('input').value
+ const d=await (window.browserDemo ? window.browserDemo(question) : requestAnalysis(question))
+ if(id!==seq)return
+ if(d.error)throw Error(d.error)
  data=d;const p=d.plan,stats=d.stats
  put('status','');$('section').hidden=false
  put('metric',(p.segment==='rides'?'All riders':p.segment)+' · '+({total:'total rides',average:'rides per day',share:'share (%)'}[p.measure]))
@@ -49,7 +51,7 @@ async function ask(){
  put('title',[p.rank,p.group==='all'?'All days':'By '+p.group,p.subset,p.month&&'Month '+p.month,p.year].filter(Boolean).join(' · '))
  for(let k of ['headline','detail'])put(k,d.report[k])
  put('action',d.report.recommendation)
- put('coverage',p.anomalies?'Orange dots mark outliers using a local median and MAD. Flags are exploratory.':'SQL results matched an independent Pandas calculation. Associations do not establish cause.')
+ put('coverage',p.anomalies?'Orange dots mark outliers using a local median and MAD. Flags are exploratory.':d.verification||'SQL results matched an independent Pandas calculation. Associations do not establish cause.')
  put('summary',d.rows.length+' results  ·  Median '+fmt(stats.median)+'  ·  Std dev '+fmt(stats.std))
  put('trace',d.trace.join(' → '));put('sql',JSON.stringify(p,null,2)+'\n\n'+d.sql+'\nParameters '+JSON.stringify(d.params))
  put('cost',d.usage.missing?'Token usage unavailable':(d.usage.prompt_tokens+d.usage.completion_tokens)+' tokens · '+(d.usage.cost_usd===null?'Cost unavailable':'$'+d.usage.cost_usd.toFixed(6)))
@@ -83,5 +85,11 @@ function draw(){
 }
 window.onresize=draw
 $('#download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['label,value,days,flag',...data.rows.map(r=>[r.label,r.value,r.days,data.stats.flags.includes(r.label)].join(','))].join('\n')],{type:'text/csv'}));a.download='insightops.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-fetch('/health').then(r=>r.json()).then(d=>{put('mode','● '+d.mode);if(d.mode==='offline')ask()})
+async function requestAnalysis(question){
+ const res=await fetch('/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})})
+ if(!res.ok)throw Error('Check your question and try again.')
+ return res.json()
+}
+if(window.browserDemo){put('mode','● Browser demo');ask()}
+else fetch('/health').then(r=>r.json()).then(d=>{put('mode','● '+d.mode);if(d.mode==='offline')ask()})
 </script></html>

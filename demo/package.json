@@ -1,0 +1,5 @@
+{
+  "name": "insightops-browser",
+  "private": true,
+  "dependencies": {"sql.js": "1.17.0"}
+}

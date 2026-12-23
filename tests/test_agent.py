@@ -127,6 +127,19 @@ def test_api():
     assert d["chart"] == "line" and len(d["rows"]) == 24
 
 
+@pytest.mark.parametrize("word, label", [("most", "2012-09"), ("fewest", "2011-01")])
+def test_missing_rank_in_tool_call(word, label):
+    class GroupOnly:
+        def plan(self, *args):
+            return Plan(group="month")
+
+    q = f"Which month had the {word} rides?"
+    d = run(q, GroupOnly())
+    assert [r["label"] for r in d["rows"]] == [label]
+    assert "Apply requested ranking" in d["trace"]
+    assert len(run(q, GroupOnly(), baseline=True)["rows"]) == 24
+
+
 def configure(monkeypatch):
     for k, v in dict(
         LLM_BASE_URL="https://example.invalid/v1",

@@ -16,6 +16,7 @@ from .planning import (
     check_intent,
     guard,
     provider,
+    reconcile_rank,
     validate,
 )
 
@@ -68,9 +69,13 @@ def plan(s):
         )
         if s.get("error") and s.get("plan"):
             context["previous_plan"] = s["plan"].model_dump()
-        p = validate(
-            s["planner"].plan(s["question"], context, s.get("error", ""), usage)
-        )
+        p = s["planner"].plan(s["question"], context, s.get("error", ""), usage)
+        if not s["baseline"]:
+            corrected = reconcile_rank(s["question"], p)
+            if corrected.rank != p.rank:
+                update["trace"].append("Apply requested ranking")
+            p = corrected
+        validate(p)
         update["plan"] = p
         if not s["baseline"]:
             check_intent(s["question"], p)

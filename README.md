@@ -1,8 +1,8 @@
 # InsightOps — Autonomous AI Data Analyst
 
-[![Live Demo](docs/live-demo.svg)](https://aya-chihoub.github.io/InsightOps/)
+[![Live Demo](docs/live-demo.svg)](https://insightops-aya.onrender.com/) &nbsp; [Instant browser demo](https://aya-chihoub.github.io/InsightOps/)
 
-**Try it in your browser.** No account, API key or installation needed. Select **Unusual days** or ask “Which quarter had the most casual trips?” to see the chart, SQL and supporting data.
+**Try the LangGraph agent.** Ask “Which quarter had the most casual trips?” and open **Execution plan & SQL** to inspect the model, tool calls and verification. No visitor account or key is required. The free server may take a minute to wake up. Use the instant browser demo if the shared quota is exhausted.
 
 [![Windows and Linux CI](https://github.com/Aya-chihoub/InsightOps/actions/workflows/ci.yml/badge.svg)](https://github.com/Aya-chihoub/InsightOps/actions/workflows/ci.yml)
 [Quick start](#windows-quick-start) · [Architecture](#how-it-works) · [Evaluation](#reproducible-evaluation) · [Dataset](data/README.md)
@@ -14,12 +14,22 @@ The analyst uses **LangGraph** to coordinate retrieval, planning, execution and 
 | What was tested | Recorded result |
 |---|---|
 | Offline question answering | [32 of 32 curated questions](benchmark/offline.json) matched independent CSV calculations |
-| Reliability | [64 automated tests](tests/test_agent.py) covering SQL restrictions, retries, provider failures and analytical results |
+| Reliability | [71 automated tests](tests/) covering SQL restrictions, retries, provider failures, quotas and analytical results |
 | Data coverage | 731 consecutive days of Capital Bikeshare rentals across 2011 and 2012 |
 
 ![Monthly demand, chart and analyst brief in the running dashboard](docs/dashboard.png)
 
 **September 2012 led on both measures**, with 218,573 rides and a daily average of 7,285.77. Reproduce the comparison with “How did monthly rentals trend?” and “Which month had the highest average daily demand?” Open **Execution plan & SQL** to audit the interpretation or export the evidence as CSV.
+
+## Hosted LangGraph agent
+
+The [public AI agent](https://insightops-aya.onrender.com/) runs the FastAPI container on [Render Free](https://render.com/docs/free). Each submitted question goes to [Groq](https://console.groq.com/docs/model/openai/gpt-oss-20b) for tool selection with the schema, retrieved definitions and any validation feedback. Use public rental questions only. The server validates the chosen plan, compiles read-only SQL, checks the result with Pandas and renders a report from the verified rows. The model never receives the server key as prompt content.
+
+[render.yaml](render.yaml) documents the single-instance configuration. Supply a dedicated Groq Free key as `LLM_API_KEY` in the hosting dashboard. Keep it out of source control and browser assets. `/live` checks the container and dataset. `/health` checks configuration without invoking the model. Only a successful `/analyze` request confirms inference. Manual deployment keeps unreviewed pushes away from the server secret.
+
+The demo admits up to two questions per minute and 40 per rolling day across the process, plus five per ten minutes per observed peer. Each question permits up to two model calls. Shared proxies may group visitors. Counters reset on process restarts, so [provider limits](https://console.groq.com/docs/rate-limits) remain important. There is no automatic paid upgrade or silent switch to rule-based answers in this app.
+
+To verify a deployment, run `python tests/check_deployment.py` from the repository root. This consumes one public question and checks the September 2012 peak, model token usage, retrieved references and Pandas verification. It does not require a local key.
 
 ## Browser demo
 
@@ -139,7 +149,7 @@ $env:LLM_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "API key" 
 
 For cost estimates set `INPUT_USD_PER_M` and `OUTPUT_USD_PER_M` to the provider's USD prices per million tokens. Unavailable usage or pricing yields an unknown cost. Estimates exclude tier discounts, caching and special charges. Set `$env:PROVIDER = "offline"` and restart to return to the local planner. Clear the session key with `Remove-Item Env:LLM_API_KEY`.
 
-External mode sends the question, tool schema, metadata, glossary excerpts and any retry context to your chosen endpoint. Raw CSV rows stay local. The UI only runs an automatic initial example in offline mode. Keep the service on localhost, especially with a billable provider. It has no production authentication or rate limiting.
+External mode sends the question, tool schema, metadata, glossary excerpts and any retry context to your chosen endpoint. Raw CSV rows stay on the server. The UI only runs an automatic initial example in offline mode. Keep custom deployments on localhost. The public demo limits apply only with `PUBLIC_AGENT=1` and the pinned Groq endpoint and model. This app has no production authentication.
 
 ## Reproducible evaluation
 
